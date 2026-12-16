@@ -1,0 +1,38 @@
+name: Build APK (Flutter)
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Créer le projet Android et y copier le code Dart
+        run: |
+          flutter create --platforms=android --org com.prsocial --project-name pr_social_assistant build_app
+          cp pubspec.yaml build_app/pubspec.yaml
+          rm -rf build_app/lib build_app/test
+          cp -r lib build_app/lib
+          sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/>\n    <application#' build_app/android/app/src/main/AndroidManifest.xml
+
+      - name: Compiler l'APK
+        working-directory: build_app
+        run: |
+          flutter pub get
+          flutter build apk --release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PR-Social-Assistant-APK
+          path: build_app/build/app/outputs/flutter-apk/app-release.apk

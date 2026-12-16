@@ -1,0 +1,16 @@
+name: pr_social_assistant
+description: Assistant PR Social (version Dart / Flutter)
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  webview_flutter: ^4.9.0
+  wakelock_plus: ^1.2.8
+
+flutter:
+  uses-material-design: true

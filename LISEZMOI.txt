@@ -1,0 +1,32 @@
+PR SOCIAL ASSISTANT - version Dart (Flutter)
+=============================================
+
+CONTENU
+  lib/main.dart        code Dart de l'application
+  pubspec.yaml         dependances
+  build_apk.bat        cree l'APK sous Windows
+  build_apk.sh         cree l'APK sous Mac / Linux
+  patch_manifest.ps1   (utilise par build_apk.bat)
+
+AVANT DE COMMENCER (une seule fois)
+  1. Installer Flutter : https://docs.flutter.dev/get-started/install
+  2. Installer Android Studio (il apporte le SDK Android)
+  3. Dans un terminal :  flutter doctor --android-licenses   (accepter tout avec "y")
+  4. Verifier :          flutter doctor                      (la partie Android doit etre cochee)
+
+CREER L'APK
+  Windows : double-cliquer sur build_apk.bat
+  Mac/Linux : dans un terminal, dans ce dossier :  bash build_apk.sh
+
+  La premiere fois, compter 5 a 15 minutes (telechargements).
+  Resultat : PR-Social-Assistant.apk dans ce meme dossier.
+
+INSTALLER
+  Envoyer l'APK sur le telephone, l'ouvrir, autoriser les sources inconnues, Installer.
+
+UTILISATION
+  1. Se connecter a PR Social dans l'application.
+  2. Bouton IG : se connecter a Instagram, puis appuyer de nouveau sur IG.
+  3. Bouton triangle pour demarrer, carre pour arreter.
+  4. Si "Suivre" n'est pas trouve, Instagram s'affiche : faire l'action puis appuyer sur IG.
+  L'application doit rester ouverte, ecran allume.
